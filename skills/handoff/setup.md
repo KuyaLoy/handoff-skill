@@ -21,7 +21,8 @@ Read this file when you create the handoff files, AGENTS.md or `eod/` in a proje
 - **Deployed folders** (a theme or plugin folder, a static build, a zip): check the deploy script or ignore list and
   make sure the handoff files, AGENTS.md and `eod/` stay out.
 - **Git repo:** ask the user once whether the handoff files, AGENTS.md and `eod/` are committed or stay local (local:
-  list them in `.git/info/exclude`). Record the answer under the project rules in handoff.md.
+  list them in `.git/info/exclude`). Record the answer under the project rules in handoff.md; once recorded, never
+  ask again (also not at a task or session end): follow it and say it in one line.
 
 ## AGENTS.md pointer (for any AI tool)
 

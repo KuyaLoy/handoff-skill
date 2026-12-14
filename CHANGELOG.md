@@ -5,6 +5,14 @@ Versions: [Semantic Versioning](https://semver.org/) (fix = patch, new rule = mi
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-14
+
+### Fixed
+- setup.md > Git repo, "ask once": the answer recorded under the project rules is never asked again, also not at a
+  task or session end; the chat follows it and says it in one line. A chat had asked whether to commit the handoff
+  files although its project rules already answered it.
+- Tests: tests/run.sh checks the setup.md words (fails on 1.3.3).
+
 ## [1.3.3] - 2026-11-24
 
 ### Added

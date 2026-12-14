@@ -272,5 +272,12 @@ hk "hook: antigravity JSON" antigravity \
 "$py" "$hook" --tool other >/dev/null 2>&1; [ $? = 2 ] && { pass=$((pass + 1)); echo "ok   hook: unknown tool exits 2"; } \
   || { fail=$((fail + 1)); echo "FAIL hook: unknown tool"; }
 
+# ---- setup.md: a recorded git answer is never asked again (1.3.4) ----
+if tr '\n' ' ' < "$root/skills/handoff/setup.md" | tr -s ' ' | grep -q "once recorded, never ask again (also not at a task or session end): follow it and say it in one line"; then
+  pass=$((pass + 1)); echo "ok   setup.md: recorded git answer never asked again"
+else
+  fail=$((fail + 1)); echo "FAIL setup.md: recorded git answer never asked again"
+fi
+
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]
