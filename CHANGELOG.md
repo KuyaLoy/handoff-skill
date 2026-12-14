@@ -11,7 +11,10 @@ Versions: [Semantic Versioning](https://semver.org/) (fix = patch, new rule = mi
 - setup.md > Git repo, "ask once": the answer recorded under the project rules is never asked again, also not at a
   task or session end; the chat follows it and says it in one line. A chat had asked whether to commit the handoff
   files although its project rules already answered it.
-- Tests: tests/run.sh checks the setup.md words (fails on 1.3.3).
+- SKILL.md > Anti-hallucination rules: a decision recorded under the project rules is never asked again, also not at
+  a task or session end (setup.md is read only when the files are created, so the rule also sits where every chat
+  reads it).
+- Tests: tests/run.sh checks the setup.md and SKILL.md words (both fail on 1.3.3).
 
 ## [1.3.3] - 2026-11-24
 

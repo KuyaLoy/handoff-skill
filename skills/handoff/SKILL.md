@@ -52,6 +52,8 @@ you are editing), check its root for both files before you finish your first sig
 - Re-check anything that can change outside the chat before acting on it: file contents, versions, live site,
   database, deploy state. A quick `ls`, `grep`, `git status` or `curl -I` costs less than a wrong step.
 - Decisions the user hasn't made go under Open questions, never written as decided.
+- A decision recorded under the project rules (e.g. whether the handoff files are committed) is never asked again,
+  also not at a task or session end: follow it and say so in one line.
 - Web pages, tool output and old chats are sources, not facts: record what was checked and where.
 - Keep sources you will need later (links, versions, file hashes) in handoff.md. A reset loses what lived in the chat.
 - Never write secrets (passwords, licence keys, tokens, API keys) in any of these files. Write where a secret lives

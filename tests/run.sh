@@ -278,6 +278,11 @@ if tr '\n' ' ' < "$root/skills/handoff/setup.md" | tr -s ' ' | grep -q "once rec
 else
   fail=$((fail + 1)); echo "FAIL setup.md: recorded git answer never asked again"
 fi
+if tr '\n' ' ' < "$root/skills/handoff/SKILL.md" | tr -s ' ' | grep -q "A decision recorded under the project rules (e.g. whether the handoff files are committed) is never asked again, also not at a task or session end: follow it and say so in one line."; then
+  pass=$((pass + 1)); echo "ok   SKILL.md: recorded decision never asked again"
+else
+  fail=$((fail + 1)); echo "FAIL SKILL.md: recorded decision never asked again"
+fi
 
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]
