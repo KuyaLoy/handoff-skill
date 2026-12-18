@@ -17,7 +17,8 @@ What the skill makes Claude do:
 - **No guessing:** every fact in the summary is tagged `[verified date: how]` or `[unverified: source]`, and only
   checked paths, versions and URLs are listed.
 - **Update both files without extra cost:** the full summary rewrite only at milestones (plan approved, done, deployed,
-  blocked) and at session end. Other stops run one script, `scripts/record-stop.sh`: it refreshes the summary's
+  blocked) and at session end; between milestones nothing (in a Command Center project board.md is the live state).
+  A stop that must keep a line (an EOD item, a board row) runs one script, `scripts/record-stop.sh`: it refreshes the summary's
   Updated, Last change and Next action lines, adds the EOD line and a coordinator's board row, runs the checker
   (`scripts/check-summary.sh`: limits, tags, paths, template) and prints one line. Plain sh and awk, each with a
   Python twin (`record-stop.py`, `check-summary.py`: same options, output and exit codes) for computers without sh,
@@ -94,7 +95,7 @@ The skill's description makes Claude load it in project folders. To make it a ru
 ## Handoff files
 - Every project keeps handoff.md (full log) and ai-handoff-summary.md (short AI brief, max 60 lines) at its root.
 - At the start of every session in a project folder, load the handoff skill and follow it. Read ai-handoff-summary.md first.
-- After every significant change and before ending a session, update both files without being asked.
+- At milestones and before ending a session, update both files without being asked.
 ```
 
 ## Re-read the files after every compact (optional hook, recommended)

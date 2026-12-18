@@ -284,5 +284,16 @@ else
   fail=$((fail + 1)); echo "FAIL SKILL.md: recorded decision never asked again"
 fi
 
+# ---- 1.4.0: updates at milestones and the session end, not after every change ----
+sk=$(tr '\n' ' ' < "$root/skills/handoff/SKILL.md" | tr -s ' ')
+rd=$(tr '\n' ' ' < "$root/README.md" | tr -s ' ')
+t140() { if printf '%s' "$2" | grep -q "$3"; then pass=$((pass + 1)); echo "ok   $1"; else fail=$((fail + 1)); echo "FAIL $1"; fi; }
+t140n() { if printf '%s' "$2" | grep -qi "$3"; then fail=$((fail + 1)); echo "FAIL $1"; else pass=$((pass + 1)); echo "ok   $1"; fi; }
+t140 "SKILL.md: between milestones no handoff writes" "$sk" "Between milestones, no handoff writes"
+t140 "SKILL.md: board.md is the live state" "$sk" "board.md is the live state"
+t140n "SKILL.md: no update after every significant change" "$sk" "significant change"
+t140n "README: no update after every significant change" "$rd" "After every significant change"
+t140 "README: CLAUDE.md block at milestones" "$rd" "At milestones and before ending a session, update both files without being asked."
+
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]

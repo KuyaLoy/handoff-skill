@@ -1,6 +1,6 @@
 ---
 name: "handoff"
-description: "Use in any project folder or codebase (start, end, after big changes, a compact or reset, a handoff, resume or EOD request): create handoff.md and ai-handoff-summary.md if missing, keep both updated."
+description: "Use in any project folder or codebase (start, milestones, end, a compact or reset, a handoff, resume or EOD request): create handoff.md and ai-handoff-summary.md if missing, keep both updated."
 license: "MIT"
 ---
 
@@ -69,9 +69,12 @@ you are editing), check its root for both files before you finish your first sig
    the checker. Or only the checker: `sh <skill folder>/scripts/check-summary.sh ai-handoff-summary.md` from the
    project root. Fix every FAIL line; look at each WARN. Check that the status matches handoff.md.
 
-**At every other stop or significant change** (a step finished, work paused, a message left for the user): add the
-dated entry to handoff.md, then refresh only the summary's Updated, Last change and Next action lines (the Now line,
-Waiting on and Status when they change). One command does that, the EOD line, a coordinator's board row and the checker:
+**Between milestones, no handoff writes**: a step finished, a short pause or a message left for the user needs no
+entry. In a Command Center project (one chat per task), board.md is the live state, so a task's progress goes on
+its board row, not into the handoff files. Run `record-stop.sh` only when a stop must keep a line: a finished item
+for the day's EOD log, a coordinator's board row, or a pause where the chat may end before the next milestone. It adds
+the dated handoff.md entry, refreshes only the summary's Updated, Last change and Next action lines (the Now line,
+Waiting on and Status when they change), and runs the checker:
 ```
 sh <skill folder>/scripts/record-stop.sh --last "<one line>" --next "<one step>" [--now "<phase>"] [--waiting "<who>"]
   [--status PAUSED] [--eod "<task> <title>: <what> [verified: how]"] [--task <ID> --set "Phase=<value>"]

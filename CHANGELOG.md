@@ -5,6 +5,17 @@ Versions: [Semantic Versioning](https://semver.org/) (fix = patch, new rule = mi
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
+### Changed
+- SKILL.md > Updating: the handoff files are updated at milestones (plan approved, done, deployed, blocked) and before
+  ending a session, not after every significant change. Between milestones, no handoff writes; in a Command Center
+  project board.md is the live state. `record-stop.sh` runs only when a stop must keep a line (an EOD item, a board
+  row, a pause where the chat may end). Cuts paperwork calls per task (SKILLS-OVERHAUL-51 sweep: 17-44% of calls).
+- SKILL.md description: "milestones" instead of "after big changes". README: the suggested CLAUDE.md block says "At
+  milestones and before ending a session".
+- Tests: tests/run.sh checks the new words and that "significant change" is gone (5 cases, all fail on 1.3.4).
+
 ## [1.3.4] - 2026-12-14
 
 ### Fixed
