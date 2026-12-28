@@ -5,6 +5,15 @@ Versions: [Semantic Versioning](https://semver.org/) (fix = patch, new rule = mi
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-28
+
+### Changed
+- SKILL.md is 9.9 KB -> 6.2 KB: how to update, the very large file, the resume prompt before a compact and the summary
+  template moved word for word to `update.md`, read before either file is written. A chat that only reads the files
+  no longer loads them. No rule removed (SKILLS-RELEASE-63).
+- Tests: tests/run.sh checks that the moved parts stand in update.md, that SKILL.md points to it, and its size (6,300
+  bytes at most).
+
 ## [1.4.0] - 2026-12-18
 
 ### Changed

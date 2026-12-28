@@ -192,6 +192,7 @@ Your projects keep their handoff files; they are plain Markdown.
 .claude-plugin/plugin.json         the plugin
 .claude-plugin/marketplace.json    this repo as a one-plugin marketplace
 skills/handoff/SKILL.md            the skill
+skills/handoff/update.md           how to update both files, and the template (read before a write)
 skills/handoff/scripts/            check-summary.sh, the summary checker the skill runs
 tests/                             checker tests (sh tests/run.sh), run on every pull request
 evals/                             behaviour cases for the skill (see evals/README.md)

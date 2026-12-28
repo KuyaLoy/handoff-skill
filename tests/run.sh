@@ -284,6 +284,24 @@ else
   fail=$((fail + 1)); echo "FAIL SKILL.md: recorded decision never asked again"
 fi
 
+# ---- 1.5.0: a short SKILL.md; update.md holds what only a write needs ----
+sk5=$(tr '\n' ' ' < "$root/skills/handoff/SKILL.md" | tr -s ' ')
+up5=$(tr '\n' ' ' < "$root/skills/handoff/update.md" | tr -s ' ')
+t150() { if printf '%s' "$2" | grep -qF -- "$3"; then pass=$((pass + 1)); echo "ok   $1"; else fail=$((fail + 1)); echo "FAIL $1"; fi; }
+t150 "SKILL.md: read update.md before a write" "$sk5" "\`update.md\` before you write either file"
+t150 "SKILL.md: read update.md at a milestone and before a compact" "$sk5" "read \`update.md\` (skill folder)"
+t150 "SKILL.md: after a compact the files win" "$sk5" "Where chat memory and the files disagree, the files win"
+t150 "SKILL.md: one writer" "$sk5" "don't edit them or \`eod/\`"
+t150 "SKILL.md: never write secrets" "$sk5" "Never write secrets"
+t150 "update.md: exactly one Next action" "$up5" "Exactly one Next action"
+t150 "update.md: the stop script" "$up5" "scripts/record-stop.sh --last"
+t150 "update.md: by hand without a shell" "$up5" "**No shell**"
+t150 "update.md: the archive rule" "$up5" "handoff-archive.md"
+t150 "update.md: the resume prompt" "$up5" "Continue <project> in <path>"
+t150 "update.md: the template" "$up5" "# AI handoff summary: <project>"
+t150 "update.md: the limits" "$up5" "60 lines, 12 facts, 10 paths, one Next action"
+if [ "$(wc -c < "$root/skills/handoff/SKILL.md")" -le 6300 ]; then pass=$((pass + 1)); echo "ok   SKILL.md: size"; else fail=$((fail + 1)); echo "FAIL SKILL.md: size"; fi
+
 # ---- 1.4.0: updates at milestones and the session end, not after every change ----
 sk=$(tr '\n' ' ' < "$root/skills/handoff/SKILL.md" | tr -s ' ')
 rd=$(tr '\n' ' ' < "$root/README.md" | tr -s ' ')
